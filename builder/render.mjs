@@ -3,6 +3,7 @@ import {
   PARENT, RELATED, NAV_PAGES, SERVICE_KIND, TIKTOK, INSTAGRAM,
   pagePath, abs, LOCALES,
 } from "./config.mjs";
+import { TIER_COPY } from "./tier-copy.mjs";
 
 export function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({
@@ -197,19 +198,71 @@ function direct(copy) {
   </div>`;
 }
 
-function priceList(rows, locale, copy, unit) {
-  return `<ul class="price-list">${rows.map((row) => {
+function tierCards(rows, locale, copy, unit) {
+  const service = rows[0].id.startsWith("tiktok") ? "tiktok_mass_posting" : "instagram_mass_posting";
+  return `<div class="cards tier-grid">${rows.map((row) => {
     const tag = row.tag === "popular" ? `<span class="tag">${esc(copy.ui.popular)}</span>` : row.tag === "best" ? `<span class="tag">${esc(copy.ui.best)}</span>` : "";
-    const per = row.per ? ` · ${esc(row.per)} €/${esc(copy.ui.perUnit)}` : "";
-    const features = row.features.map((k) => copy.ui.features[k]).join(" · ");
-    const href = `${pagePath(locale, "contact")}?service=${row.id.startsWith("tiktok") ? "tiktok_mass_posting" : "instagram_mass_posting"}&package=${row.id}`;
-    return `<li>
-      <div class="vol">${esc(volume(row.volume, locale.intl))} ${esc(unit)}${tag}</div>
-      <div class="amt">${esc(money(row.price, row.currency, locale.intl))}${per}</div>
-      <p class="inc">${esc(features)}</p>
+    const per = row.per ? `<p class="note">${esc(row.per)} €/${esc(copy.ui.perUnit)}</p>` : "";
+    const features = row.features.map((k) => `<li>${esc(copy.ui.features[k])}</li>`).join("");
+    const href = `${pagePath(locale, "contact")}?service=${service}&package=${row.id}`;
+    return `<article class="card tier">
+      <h3>${esc(volume(row.volume, locale.intl))} ${esc(unit)}${tag}</h3>
+      <p class="amt">${esc(money(row.price, row.currency, locale.intl))}</p>
+      ${per}
+      <p class="idx">${esc(TIER_COPY[locale.id].included)}</p>
+      <ul>${features}</ul>
       <a class="btn small" href="${esc(href)}">${esc(copy.ui.requestPackage)}</a>
-    </li>`;
-  }).join("")}</ul>`;
+    </article>`;
+  }).join("")}</div>`;
+}
+
+function spotifyTier(locale, copy) {
+  const text = TIER_COPY[locale.id];
+  const href = `${pagePath(locale, "contact")}?service=charting`;
+  return `<div class="cards tier-grid single">
+    <article class="card tier">
+      <h3>${esc(text.spotifyTitle)}</h3>
+      <p>${esc(text.spotifyBody)}</p>
+      <a class="btn small" href="${esc(href)}">${esc(text.spotifyCta)}</a>
+    </article>
+  </div>`;
+}
+
+function platformSection(locale, copy, platform) {
+  if (platform === "spotify") {
+    return `<div class="price-block" id="spotify">
+      <h2>${esc(TIER_COPY[locale.id].spotifyTitle)}</h2>
+      ${spotifyTier(locale, copy)}
+    </div>`;
+  }
+  if (platform === "tiktok") {
+    return `<div class="price-block" id="tiktok-tiers">
+      <h2>${esc(copy.ui.tiktokHeading)}</h2>
+      <p class="note">${esc(copy.ui.tiktokNote)}</p>
+      ${tierCards(TIKTOK, locale, copy, copy.ui.videos)}
+    </div>`;
+  }
+  return `<div class="price-block" id="instagram-tiers">
+    <h2>${esc(copy.ui.igHeading)}</h2>
+    <p class="note">${esc(copy.ui.igNote)}</p>
+    ${tierCards(INSTAGRAM, locale, copy, copy.ui.reels)}
+  </div>`;
+}
+
+function platformsFor(pageId) {
+  if (pageId === "pricing" || pageId === "home") return ["spotify", "tiktok", "instagram"];
+  if (pageId === "tiktok") return ["tiktok"];
+  if (pageId === "instagram") return ["instagram"];
+  if (pageId === "music" || pageId === "charting") return ["spotify"];
+  return [];
+}
+
+function tierSection(locale, copy, pageId) {
+  const platforms = platformsFor(pageId);
+  if (!platforms.length) return "";
+  const blocks = platforms.map((platform) => platformSection(locale, copy, platform)).join("");
+  const compact = pageId === "pricing" ? "" : " compact";
+  return `<section class="section tiers${compact}" id="tiers"><div class="wrap">${blocks}</div></section>`;
 }
 
 function sections(page, ctx) {
@@ -376,22 +429,13 @@ export function renderPage(locale, copy, pageId, proofData) {
   const url = abs(path);
   const ctx = { path: (id) => pagePath(locale, id) };
   const robots = pageId === "thanks" ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
-  const facts = page.facts ? `<div class="facts wrap">${page.facts.map((f) => `<div><strong>${esc(f.value)}</strong><span>${esc(f.label)}</span></div>`).join("")}</div>` : "";
+  const facts = page.facts ? `<div class="wrap"><div class="cards info-grid">${page.facts.map((f) => `<article class="card"><strong>${esc(f.value)}</strong><span>${esc(f.label)}</span></article>`).join("")}</div></div>` : "";
   const kind = page.kind || "service";
 
   let main = "";
   if (kind === "pricing") {
     main = `${sections(page, ctx)}
-      <section class="section"><div class="wrap price-block">
-        <h2>${esc(copy.ui.tiktokHeading)}</h2>
-        <p class="note">${esc(copy.ui.tiktokNote)}</p>
-        ${priceList(TIKTOK, locale, copy, copy.ui.videos)}
-      </div>
-      <div class="wrap price-block">
-        <h2>${esc(copy.ui.igHeading)}</h2>
-        <p class="note">${esc(copy.ui.igNote)}</p>
-        ${priceList(INSTAGRAM, locale, copy, copy.ui.reels)}
-      </div></section>
+      ${tierSection(locale, copy, pageId)}
       <section class="section"><div class="wrap"><div class="band">
         <div><h2>${esc(copy.ui.quoteBandTitle)}</h2><p>${inline(copy.ui.quoteBandBody, ctx)}</p></div>
         <a class="btn" href="${esc(ctx.path("contact"))}">${esc(copy.ui.cta)}</a>
@@ -413,6 +457,7 @@ export function renderPage(locale, copy, pageId, proofData) {
   } else {
     const showProcess = kind === "home" || kind === "service";
     main = `${sections(page, ctx)}
+      ${tierSection(locale, copy, pageId)}
       ${showProcess ? processBlock(copy, ctx) : ""}
       ${proof(proofData, copy)}
       ${kind === "home" ? `<section class="section"><div class="wrap"><div class="band">
