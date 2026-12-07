@@ -455,6 +455,15 @@ textarea { min-height: 110px; resize: vertical; }
 .site-footer a:hover { text-decoration: underline; }
 .langs { display: flex; flex-wrap: wrap; gap: 8px 12px; }
 .legal-line { color: var(--muted); font-size: 0.9rem; margin-top: 22px; }
+.table-scroll { overflow-x: auto; max-width: 100%; }
+.table-scroll table { width: 100%; border-collapse: collapse; min-width: 16rem; }
+.table-scroll th, .table-scroll td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.levels { border-top: 1px solid var(--line); }
+.level { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); gap: 12px; align-items: start; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.level p { margin: 0; }
+.formula { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.rank-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.research { border-top: 1px solid var(--line); margin-top: 12px; }
 
 .mobile-bar {
   display: none;
@@ -472,7 +481,7 @@ textarea { min-height: 110px; resize: vertical; }
 .mobile-bar .btn { width: 100%; max-width: 100%; white-space: normal; }
 
 @media (max-width: 800px) {
-  .cards, .info-grid, .tier-grid, .steps, .form-row, .foot-grid, .band, .inquiry { grid-template-columns: minmax(0, 1fr); }
+  .cards, .info-grid, .tier-grid, .steps, .form-row, .foot-grid, .band, .inquiry, .rank-grid, .level { grid-template-columns: minmax(0, 1fr); }
   .price-list { overflow-x: auto; max-width: 100%; }
   .price-list li { grid-template-columns: minmax(0, 1fr); }
   .burger { display: flex; }

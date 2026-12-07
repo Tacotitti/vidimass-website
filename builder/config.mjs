@@ -22,6 +22,7 @@ export const PAGE_IDS = [
   "guideMass",
   "guideCharting",
   "guideClipping",
+  "benefits",
   "thanks",
 ];
 
@@ -36,15 +37,16 @@ export const PARENT = {
 };
 
 export const RELATED = {
-  home: ["massPosting", "charting", "clipping", "pricing"],
+  home: ["benefits", "massPosting", "charting", "pricing"],
   massPosting: ["tiktok", "instagram", "charting", "pricing"],
-  tiktok: ["instagram", "massPosting", "clipping", "pricing"],
-  instagram: ["tiktok", "massPosting", "clipping", "pricing"],
-  charting: ["music", "massPosting", "clippingMusic", "pricing"],
-  music: ["charting", "clippingMusic", "tiktok", "contact"],
+  tiktok: ["benefits", "instagram", "massPosting", "pricing"],
+  instagram: ["benefits", "tiktok", "massPosting", "pricing"],
+  charting: ["benefits", "music", "massPosting", "pricing"],
+  music: ["benefits", "charting", "clippingMusic", "tiktok"],
   clipping: ["clippingMusic", "tiktok", "instagram", "charting"],
   clippingMusic: ["clipping", "charting", "music", "contact"],
-  pricing: ["tiktok", "instagram", "clipping", "contact"],
+  pricing: ["benefits", "tiktok", "instagram", "contact"],
+  benefits: ["tiktok", "instagram", "charting", "pricing"],
   contact: ["pricing", "massPosting", "charting", "clipping"],
   faq: ["massPosting", "charting", "clipping", "pricing"],
   about: ["massPosting", "charting", "clipping", "contact"],
@@ -74,6 +76,7 @@ const enSlugs = {
   guideMass: "guides/what-is-mass-posting",
   guideCharting: "guides/music-charting",
   guideClipping: "guides/clipping-campaigns",
+  benefits: "mass-posting-benefits",
   thanks: "thanks",
 };
 
@@ -83,21 +86,21 @@ function slugs(over) {
 
 export const LOCALES = [
   { id: "en", hreflang: "en", htmlLang: "en", dir: "ltr", native: "English", intl: "en", og: "en_US", slugs: enSlugs },
-  { id: "de", hreflang: "de", htmlLang: "de", dir: "ltr", native: "Deutsch", intl: "de", og: "de_DE", slugs: slugs({ music: "charting/musikpromotion", clipping: "clipping-kampagnen", clippingMusic: "clipping-kampagnen/musik", pricing: "preise", contact: "kontakt", about: "ueber-uns", guides: "ratgeber", guideMass: "ratgeber/was-ist-mass-posting", guideCharting: "ratgeber/musik-charting", guideClipping: "ratgeber/clipping-kampagnen" }) },
-  { id: "es", hreflang: "es", htmlLang: "es", dir: "ltr", native: "Español", intl: "es", og: "es_ES", slugs: slugs({ massPosting: "publicacion-masiva", tiktok: "publicacion-masiva/tiktok", instagram: "publicacion-masiva/instagram", music: "charting/promocion-musical", clipping: "campanas-de-clips", clippingMusic: "campanas-de-clips/musica", pricing: "precios", contact: "contacto", faq: "preguntas-frecuentes", about: "sobre-nosotros", guides: "guias", guideMass: "guias/que-es-mass-posting", guideCharting: "guias/charting-musical", guideClipping: "guias/campanas-de-clips" }) },
-  { id: "fr", hreflang: "fr", htmlLang: "fr", dir: "ltr", native: "Français", intl: "fr", og: "fr_FR", slugs: slugs({ massPosting: "publication-massive", tiktok: "publication-massive/tiktok", instagram: "publication-massive/instagram", charting: "classements", music: "classements/promotion-musicale", clipping: "campagnes-de-clips", clippingMusic: "campagnes-de-clips/musique", pricing: "tarifs", about: "a-propos", guideMass: "guides/quest-ce-que-le-mass-posting", guideCharting: "guides/charting-musical", guideClipping: "guides/campagnes-de-clips" }) },
-  { id: "pt", hreflang: "pt", htmlLang: "pt", dir: "ltr", native: "Português", intl: "pt", og: "pt_BR", slugs: slugs({ massPosting: "postagem-em-massa", tiktok: "postagem-em-massa/tiktok", instagram: "postagem-em-massa/instagram", music: "charting/promocao-musical", clipping: "campanhas-de-clipes", clippingMusic: "campanhas-de-clipes/musica", pricing: "precos", contact: "contato", faq: "perguntas-frequentes", about: "sobre", guides: "guias", guideMass: "guias/o-que-e-mass-posting", guideCharting: "guias/charting-musical", guideClipping: "guias/campanhas-de-clipes" }) },
-  { id: "it", hreflang: "it", htmlLang: "it", dir: "ltr", native: "Italiano", intl: "it", og: "it_IT", slugs: slugs({ massPosting: "pubblicazione-di-massa", tiktok: "pubblicazione-di-massa/tiktok", instagram: "pubblicazione-di-massa/instagram", music: "charting/promozione-musicale", clipping: "campagne-di-clip", clippingMusic: "campagne-di-clip/musica", pricing: "prezzi", contact: "contatti", about: "chi-siamo", guides: "guide", guideMass: "guide/cose-il-mass-posting", guideCharting: "guide/charting-musicale", guideClipping: "guide/campagne-di-clip" }) },
-  { id: "tr", hreflang: "tr", htmlLang: "tr", dir: "ltr", native: "Türkçe", intl: "tr", og: "tr_TR", slugs: slugs({ massPosting: "toplu-paylasim", tiktok: "toplu-paylasim/tiktok", instagram: "toplu-paylasim/instagram", music: "charting/muzik-tanitimi", clipping: "klip-kampanyalari", clippingMusic: "klip-kampanyalari/muzik", pricing: "fiyatlar", contact: "iletisim", faq: "sss", about: "hakkimizda", guides: "rehber", guideMass: "rehber/toplu-paylasim-nedir", guideCharting: "rehber/muzik-charting", guideClipping: "rehber/klip-kampanyalari" }) },
-  { id: "ar", hreflang: "ar", htmlLang: "ar", dir: "rtl", native: "العربية", intl: "ar", og: "ar_AR", slugs: slugs({ massPosting: "nashr-jamahi", tiktok: "nashr-jamahi/tiktok", instagram: "nashr-jamahi/instagram", music: "charting/tarweej-mosiqi", clipping: "hamlat-maqati", clippingMusic: "hamlat-maqati/mosiqa", pricing: "alas-ar", contact: "ittisal", faq: "asila", about: "man-nahnu", guides: "dalil", guideMass: "dalil/ma-huwa-al-nashr-al-jamahi", guideCharting: "dalil/charting", guideClipping: "dalil/hamlat-maqati" }) },
-  { id: "ru", hreflang: "ru", htmlLang: "ru", dir: "ltr", native: "Русский", intl: "ru", og: "ru_RU", slugs: slugs({ massPosting: "massovyj-posting", tiktok: "massovyj-posting/tiktok", instagram: "massovyj-posting/instagram", music: "charting/prodvizhenie-muzyki", clipping: "klip-kampanii", clippingMusic: "klip-kampanii/muzyka", pricing: "ceny", contact: "kontakty", about: "o-nas", guides: "gid", guideMass: "gid/chto-takoe-massovyj-posting", guideCharting: "gid/charting", guideClipping: "gid/klip-kampanii" }) },
-  { id: "pl", hreflang: "pl", htmlLang: "pl", dir: "ltr", native: "Polski", intl: "pl", og: "pl_PL", slugs: slugs({ massPosting: "masowe-postowanie", tiktok: "masowe-postowanie/tiktok", instagram: "masowe-postowanie/instagram", music: "charting/promocja-muzyki", clipping: "kampanie-clipping", clippingMusic: "kampanie-clipping/muzyka", pricing: "cennik", about: "o-nas", guides: "poradnik", guideMass: "poradnik/czym-jest-mass-posting", guideCharting: "poradnik/charting", guideClipping: "poradnik/kampanie-clipping" }) },
-  { id: "nl", hreflang: "nl", htmlLang: "nl", dir: "ltr", native: "Nederlands", intl: "nl", og: "nl_NL", slugs: slugs({ music: "charting/muziekpromotie", clipping: "clipping-campagnes", clippingMusic: "clipping-campagnes/muziek", pricing: "prijzen", about: "over-ons", guides: "gids", guideMass: "gids/wat-is-mass-posting", guideCharting: "gids/charting", guideClipping: "gids/clipping-campagnes" }) },
-  { id: "ja", hreflang: "ja", htmlLang: "ja", dir: "ltr", native: "日本語", intl: "ja", og: "ja_JP", slugs: slugs({ music: "charting/ongaku-puromoshon", pricing: "ryokin", contact: "toiawase", guideMass: "guides/mass-posting-towa", guideCharting: "guides/charting", guideClipping: "guides/clipping" }) },
-  { id: "ko", hreflang: "ko", htmlLang: "ko", dir: "ltr", native: "한국어", intl: "ko", og: "ko_KR", slugs: slugs({ music: "charting/eumak-hongbo", pricing: "yogum", contact: "munui", guideMass: "guides/mass-posting-iran", guideCharting: "guides/charting", guideClipping: "guides/clipping" }) },
-  { id: "zh", hreflang: "zh-Hans", htmlLang: "zh-Hans", dir: "ltr", native: "中文", intl: "zh-Hans", og: "zh_CN", slugs: slugs({ music: "charting/yinyue-tuiguang", pricing: "jiage", contact: "lianxi", guideMass: "guides/shenme-shi-mass-posting", guideCharting: "guides/charting", guideClipping: "guides/clipping" }) },
-  { id: "hi", hreflang: "hi", htmlLang: "hi", dir: "ltr", native: "हिन्दी", intl: "hi", og: "hi_IN", slugs: slugs({ music: "charting/sangeet-prachar", pricing: "keemat", contact: "sampark", guideMass: "guides/mass-posting-kya-hai", guideCharting: "guides/charting", guideClipping: "guides/clipping" }) },
-  { id: "id", hreflang: "id", htmlLang: "id", dir: "ltr", native: "Bahasa Indonesia", intl: "id", og: "id_ID", slugs: slugs({ music: "charting/promosi-musik", clipping: "kampanye-klip", clippingMusic: "kampanye-klip/musik", pricing: "harga", contact: "kontak", about: "tentang", guides: "panduan", guideMass: "panduan/apa-itu-mass-posting", guideCharting: "panduan/charting", guideClipping: "panduan/kampanye-klip" }) },
+  { id: "de", hreflang: "de", htmlLang: "de", dir: "ltr", native: "Deutsch", intl: "de", og: "de_DE", slugs: slugs({ music: "charting/musikpromotion", clipping: "clipping-kampagnen", clippingMusic: "clipping-kampagnen/musik", pricing: "preise", contact: "kontakt", about: "ueber-uns", guides: "ratgeber", guideMass: "ratgeber/was-ist-mass-posting", guideCharting: "ratgeber/musik-charting", guideClipping: "ratgeber/clipping-kampagnen", benefits: "vorteile-mass-posting" }) },
+  { id: "es", hreflang: "es", htmlLang: "es", dir: "ltr", native: "Español", intl: "es", og: "es_ES", slugs: slugs({ massPosting: "publicacion-masiva", tiktok: "publicacion-masiva/tiktok", instagram: "publicacion-masiva/instagram", music: "charting/promocion-musical", clipping: "campanas-de-clips", clippingMusic: "campanas-de-clips/musica", pricing: "precios", contact: "contacto", faq: "preguntas-frecuentes", about: "sobre-nosotros", guides: "guias", guideMass: "guias/que-es-mass-posting", guideCharting: "guias/charting-musical", guideClipping: "guias/campanas-de-clips", benefits: "ventajas-del-mass-posting" }) },
+  { id: "fr", hreflang: "fr", htmlLang: "fr", dir: "ltr", native: "Français", intl: "fr", og: "fr_FR", slugs: slugs({ massPosting: "publication-massive", tiktok: "publication-massive/tiktok", instagram: "publication-massive/instagram", charting: "classements", music: "classements/promotion-musicale", clipping: "campagnes-de-clips", clippingMusic: "campagnes-de-clips/musique", pricing: "tarifs", about: "a-propos", guideMass: "guides/quest-ce-que-le-mass-posting", guideCharting: "guides/charting-musical", guideClipping: "guides/campagnes-de-clips", benefits: "avantages-mass-posting" }) },
+  { id: "pt", hreflang: "pt", htmlLang: "pt", dir: "ltr", native: "Português", intl: "pt", og: "pt_BR", slugs: slugs({ massPosting: "postagem-em-massa", tiktok: "postagem-em-massa/tiktok", instagram: "postagem-em-massa/instagram", music: "charting/promocao-musical", clipping: "campanhas-de-clipes", clippingMusic: "campanhas-de-clipes/musica", pricing: "precos", contact: "contato", faq: "perguntas-frequentes", about: "sobre", guides: "guias", guideMass: "guias/o-que-e-mass-posting", guideCharting: "guias/charting-musical", guideClipping: "guias/campanhas-de-clipes", benefits: "vantagens-do-mass-posting" }) },
+  { id: "it", hreflang: "it", htmlLang: "it", dir: "ltr", native: "Italiano", intl: "it", og: "it_IT", slugs: slugs({ massPosting: "pubblicazione-di-massa", tiktok: "pubblicazione-di-massa/tiktok", instagram: "pubblicazione-di-massa/instagram", music: "charting/promozione-musicale", clipping: "campagne-di-clip", clippingMusic: "campagne-di-clip/musica", pricing: "prezzi", contact: "contatti", about: "chi-siamo", guides: "guide", guideMass: "guide/cose-il-mass-posting", guideCharting: "guide/charting-musicale", guideClipping: "guide/campagne-di-clip", benefits: "vantaggi-mass-posting" }) },
+  { id: "tr", hreflang: "tr", htmlLang: "tr", dir: "ltr", native: "Türkçe", intl: "tr", og: "tr_TR", slugs: slugs({ massPosting: "toplu-paylasim", tiktok: "toplu-paylasim/tiktok", instagram: "toplu-paylasim/instagram", music: "charting/muzik-tanitimi", clipping: "klip-kampanyalari", clippingMusic: "klip-kampanyalari/muzik", pricing: "fiyatlar", contact: "iletisim", faq: "sss", about: "hakkimizda", guides: "rehber", guideMass: "rehber/toplu-paylasim-nedir", guideCharting: "rehber/muzik-charting", guideClipping: "rehber/klip-kampanyalari", benefits: "mass-posting-faydalari" }) },
+  { id: "ar", hreflang: "ar", htmlLang: "ar", dir: "rtl", native: "العربية", intl: "ar", og: "ar_AR", slugs: slugs({ massPosting: "nashr-jamahi", tiktok: "nashr-jamahi/tiktok", instagram: "nashr-jamahi/instagram", music: "charting/tarweej-mosiqi", clipping: "hamlat-maqati", clippingMusic: "hamlat-maqati/mosiqa", pricing: "alas-ar", contact: "ittisal", faq: "asila", about: "man-nahnu", guides: "dalil", guideMass: "dalil/ma-huwa-al-nashr-al-jamahi", guideCharting: "dalil/charting", guideClipping: "dalil/hamlat-maqati", benefits: "fawaid-al-nashr" }) },
+  { id: "ru", hreflang: "ru", htmlLang: "ru", dir: "ltr", native: "Русский", intl: "ru", og: "ru_RU", slugs: slugs({ massPosting: "massovyj-posting", tiktok: "massovyj-posting/tiktok", instagram: "massovyj-posting/instagram", music: "charting/prodvizhenie-muzyki", clipping: "klip-kampanii", clippingMusic: "klip-kampanii/muzyka", pricing: "ceny", contact: "kontakty", about: "o-nas", guides: "gid", guideMass: "gid/chto-takoe-massovyj-posting", guideCharting: "gid/charting", guideClipping: "gid/klip-kampanii", benefits: "preimushchestva-mass-postinga" }) },
+  { id: "pl", hreflang: "pl", htmlLang: "pl", dir: "ltr", native: "Polski", intl: "pl", og: "pl_PL", slugs: slugs({ massPosting: "masowe-postowanie", tiktok: "masowe-postowanie/tiktok", instagram: "masowe-postowanie/instagram", music: "charting/promocja-muzyki", clipping: "kampanie-clipping", clippingMusic: "kampanie-clipping/muzyka", pricing: "cennik", about: "o-nas", guides: "poradnik", guideMass: "poradnik/czym-jest-mass-posting", guideCharting: "poradnik/charting", guideClipping: "poradnik/kampanie-clipping", benefits: "zalety-mass-postingu" }) },
+  { id: "nl", hreflang: "nl", htmlLang: "nl", dir: "ltr", native: "Nederlands", intl: "nl", og: "nl_NL", slugs: slugs({ music: "charting/muziekpromotie", clipping: "clipping-campagnes", clippingMusic: "clipping-campagnes/muziek", pricing: "prijzen", about: "over-ons", guides: "gids", guideMass: "gids/wat-is-mass-posting", guideCharting: "gids/charting", guideClipping: "gids/clipping-campagnes", benefits: "voordelen-mass-posting" }) },
+  { id: "ja", hreflang: "ja", htmlLang: "ja", dir: "ltr", native: "日本語", intl: "ja", og: "ja_JP", slugs: slugs({ music: "charting/ongaku-puromoshon", pricing: "ryokin", contact: "toiawase", guideMass: "guides/mass-posting-towa", guideCharting: "guides/charting", guideClipping: "guides/clipping", benefits: "mass-posting-no-meritto" }) },
+  { id: "ko", hreflang: "ko", htmlLang: "ko", dir: "ltr", native: "한국어", intl: "ko", og: "ko_KR", slugs: slugs({ music: "charting/eumak-hongbo", pricing: "yogum", contact: "munui", guideMass: "guides/mass-posting-iran", guideCharting: "guides/charting", guideClipping: "guides/clipping", benefits: "mass-posting-hyogwa" }) },
+  { id: "zh", hreflang: "zh-Hans", htmlLang: "zh-Hans", dir: "ltr", native: "中文", intl: "zh-Hans", og: "zh_CN", slugs: slugs({ music: "charting/yinyue-tuiguang", pricing: "jiage", contact: "lianxi", guideMass: "guides/shenme-shi-mass-posting", guideCharting: "guides/charting", guideClipping: "guides/clipping", benefits: "mass-posting-youshi" }) },
+  { id: "hi", hreflang: "hi", htmlLang: "hi", dir: "ltr", native: "हिन्दी", intl: "hi", og: "hi_IN", slugs: slugs({ music: "charting/sangeet-prachar", pricing: "keemat", contact: "sampark", guideMass: "guides/mass-posting-kya-hai", guideCharting: "guides/charting", guideClipping: "guides/clipping", benefits: "mass-posting-labh" }) },
+  { id: "id", hreflang: "id", htmlLang: "id", dir: "ltr", native: "Bahasa Indonesia", intl: "id", og: "id_ID", slugs: slugs({ music: "charting/promosi-musik", clipping: "kampanye-klip", clippingMusic: "kampanye-klip/musik", pricing: "harga", contact: "kontak", about: "tentang", guides: "panduan", guideMass: "panduan/apa-itu-mass-posting", guideCharting: "panduan/charting", guideClipping: "panduan/kampanye-klip", benefits: "manfaat-mass-posting" }) },
 ];
 
 export function pagePath(locale, pageId) {
@@ -153,8 +156,8 @@ export const REDIRECTS = [
   ["/instagram-mass-post.html", "/en/mass-posting/instagram/"],
   ["/music-promotion", "/en/charting/music-promotion/"],
   ["/music-promotion.html", "/en/charting/music-promotion/"],
-  ["/social-media-charting", "/en/charting/"],
-  ["/social-media-charting.html", "/en/charting/"],
+  ["/social-media-charting", "/en/mass-posting-benefits/"],
+  ["/social-media-charting.html", "/en/mass-posting-benefits/"],
   ["/contact", "/en/contact/"],
   ["/contact.html", "/en/contact/"],
   ["/faq", "/en/faq/"],

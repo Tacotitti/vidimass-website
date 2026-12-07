@@ -23,6 +23,7 @@ export function volume(n, intl) {
 function inline(raw, ctx) {
   let t = esc(raw);
   t = t.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  t = t.replace(/\*(.+?)\*/g, "<em>$1</em>");
   t = t.replace(/\[([^\]]+)\]\(page:([a-zA-Z]+)\)/g, (_, label, id) => {
     return `<a href="${esc(ctx.path(id))}">${label}</a>`;
   });
@@ -98,6 +99,7 @@ function header(locale, copy, pageId, ctx) {
       </details>
       <a href="${esc(ctx.path("pricing"))}">${esc(copy.pages.pricing.short)}</a>
       <a href="${esc(ctx.path("guides"))}">${esc(copy.pages.guides.short)}</a>
+      <a href="${esc(ctx.path("benefits"))}">${esc(copy.pages.benefits.short)}</a>
       <a href="${esc(ctx.path("faq"))}">${esc(copy.pages.faq.short)}</a>
       <details>
         <summary>${esc(copy.ui.language)}</summary>
@@ -125,7 +127,7 @@ function footer(locale, copy, ctx) {
     </div>
     <div>
       <h2>${esc(copy.ui.company)}</h2>
-      <ul>${col(["pricing", "guides", "guideMass", "guideCharting", "guideClipping", "faq", "about", "contact"])}</ul>
+      <ul>${col(["benefits", "pricing", "guides", "guideMass", "guideCharting", "guideClipping", "faq", "about", "contact"])}</ul>
     </div>
     <div>
       <h2>${esc(copy.ui.legal)}</h2>
@@ -423,6 +425,61 @@ function jsonLd(locale, copy, pageId, page) {
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;
 }
 
+function restoredBody(page, ctx) {
+  const blocks = (page.blocks || []).map((block) => {
+    if (block.type === "prose") {
+      const paras = (block.paragraphs || []).map((p) => `<p>${inline(p, { path: () => "#" })}</p>`).join("");
+      return `<section class="section"><div class="wrap prose"><h2>${esc(block.h2)}</h2>${paras}</div></section>`;
+    }
+    if (block.type === "phases") {
+      const phases = block.phases.map((phase) => `<div class="step"><h3>${esc(phase.h3)}</h3><ul>${phase.items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul></div>`).join("");
+      return `<section class="section"><div class="wrap"><h2>${esc(block.h2)}</h2><div class="steps">${phases}</div></div></section>`;
+    }
+    if (block.type === "pair") {
+      const cards = block.cards.map((card) => `<article class="card"><h3>${esc(card.title)}</h3><p>${esc(card.text)}</p><p><strong>${esc(card.result)}</strong></p></article>`).join("");
+      return `<section class="section"><div class="wrap prose"><h2>${esc(block.h2)}</h2><p>${inline(block.intro, { path: () => "#" })}</p><div class="cards">${cards}</div><p>${inline(block.note, { path: () => "#" })}</p></div></section>`;
+    }
+    if (block.type === "table") {
+      const head = block.headers.map((h) => `<th>${esc(h)}</th>`).join("");
+      const rows = block.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("");
+      return `<section class="section"><div class="wrap"><h2>${esc(block.h2)}</h2><p>${esc(block.intro)}</p><div class="table-scroll"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div><p>${esc(block.note)}</p></div></section>`;
+    }
+    if (block.type === "list") {
+      return `<section class="section"><div class="wrap prose"><h2>${esc(block.h2)}</h2><p>${esc(block.intro)}</p><ul>${block.items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul></div></section>`;
+    }
+    if (block.type === "levels") {
+      const levels = block.levels.map((level) => `<div class="level"><strong>${esc(level.count)}</strong><div><h3>${esc(level.label)}</h3><p>${esc(level.text)}</p></div></div>`).join("");
+      const timing = block.timing.map((item) => `<li>${inline(item, { path: () => "#" })}</li>`).join("");
+      return `<section class="section"><div class="wrap"><h2>${esc(block.h2)}</h2><div class="levels">${levels}</div><h3>${esc(block.timingTitle)}</h3><ul>${timing}</ul></div></section>`;
+    }
+    if (block.type === "example") {
+      const rows = block.rows.map((row) => `<div class="level"><strong>${esc(row.when)}</strong><p>${esc(row.text)}</p></div>`).join("");
+      return `<section class="section"><div class="wrap"><h2>${esc(block.h2)}</h2><h3>${esc(block.song)}</h3>${rows}<p>${inline(block.result, { path: () => "#" })}</p></div></section>`;
+    }
+    if (block.type === "compare") {
+      const cols = block.columns.map((col) => `<article class="card"><h3>${esc(col.title)}</h3><ul>${col.items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul></article>`).join("");
+      const ranks = block.ranks.map((rank) => `<article class="card"><h3>${esc(rank.label)}</h3><p>${esc(rank.text)}</p></article>`).join("");
+      return `<section class="section"><div class="wrap"><h2>${esc(block.h2)}</h2><div class="cards">${cols}</div><h3>${esc(block.soundTitle)}</h3><p><strong>${esc(block.formulaLabel)}</strong></p><p class="formula">${esc(block.formula)}</p><p>${esc(block.soundDesc)}</p><p>${esc(block.minimum)}</p><div class="rank-grid">${ranks}</div><p>${inline(block.advantage, { path: () => "#" })}</p><p><strong>${inline(block.conclusion, { path: () => "#" })}</strong></p><p><a class="btn" href="${esc(ctx.path("contact"))}">${esc(block.cta)}</a></p></div></section>`;
+    }
+    return "";
+  }).join("\n");
+  const research = page.research;
+  const sources = research.sections.map((section) => {
+    const paras = section.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
+    const links = section.links.map((link) => `<li><a href="${esc(link.href)}" rel="noopener noreferrer">${esc(link.label)}</a></li>`).join("");
+    return `<h3>${esc(section.h3)}</h3>${paras}<ul>${links}</ul>`;
+  }).join("");
+  return `${blocks}
+  <section class="section research">
+    <div class="wrap prose">
+      <p class="kicker">${esc(research.kicker)}</p>
+      <h2>${esc(research.h2)}</h2>
+      <p>${esc(research.note)}</p>
+      ${sources}
+    </div>
+  </section>`;
+}
+
 export function renderPage(locale, copy, pageId, proofData) {
   const page = copy.pages[pageId];
   const path = pagePath(locale, pageId);
@@ -449,6 +506,10 @@ export function renderPage(locale, copy, pageId, proofData) {
     </div></section>
     ${faqBlock(page, copy, ctx)}
     ${related(pageId, copy, ctx)}`;
+  } else if (kind === "restored") {
+    main = `${restoredBody(page, ctx)}
+      ${related(pageId, copy, ctx)}
+      ${inquiry(locale, copy, pageId, ctx)}`;
   } else if (kind === "thanks") {
     main = `<section class="section"><div class="wrap prose">
       <p>${inline(page.lead, ctx)}</p>

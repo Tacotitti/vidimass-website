@@ -12,6 +12,8 @@ const copies = {};
 for (const locale of LOCALES) {
   const mod = await import(`./i18n/${locale.id}.mjs`);
   copies[locale.id] = mod.default;
+  const benefits = await import(`./benefits/${locale.id}.mjs`);
+  copies[locale.id].pages.benefits = benefits.default;
 }
 
 const en = copies.en;
