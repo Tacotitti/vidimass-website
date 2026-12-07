@@ -425,59 +425,90 @@ function jsonLd(locale, copy, pageId, page) {
   return `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": graph })}</script>`;
 }
 
+function textOf(value) {
+  return String(value || "").replace(/\*\*/g, "").replace(/\*/g, "");
+}
+
+function mentionsCount(text, count) {
+  const raw = String(count);
+  const base = raw.endsWith("+") ? raw.slice(0, -1) : raw;
+  const token = base.replace(/\./g, "\\.");
+  if (base === "100") return new RegExp(`(?:^|[^0-9])100(?![0-9.])`).test(text);
+  return new RegExp(`(?:^|[^0-9])${token}(?![0-9])`).test(text);
+}
+
+function cardBox(title, body) {
+  return `<article class="card"><h3>${title}</h3>${body}</article>`;
+}
+
+function researchCards(section) {
+  const paras = section.paragraphs.map((p) => cardBox(esc(section.h3), `<p>${esc(p)}</p>`)).join("");
+  const links = section.links.map((link) => `<li><a href="${esc(link.href)}" rel="noopener noreferrer">${esc(link.label)}</a></li>`).join("");
+  return `${paras}${cardBox(esc(section.h3), `<ul>${links}</ul>`)}`;
+}
+
 function restoredBody(page, ctx) {
-  const blocks = (page.blocks || []).map((block) => {
-    if (block.type === "prose") {
-      const paras = (block.paragraphs || []).map((p) => `<p>${inline(p, { path: () => "#" })}</p>`).join("");
-      return `<section class="section"><div class="wrap prose"><h2>${esc(block.h2)}</h2>${paras}</div></section>`;
-    }
-    if (block.type === "phases") {
-      const phases = block.phases.map((phase) => `<div class="step"><h3>${esc(phase.h3)}</h3><ul>${phase.items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul></div>`).join("");
-      return `<section class="section"><div class="wrap"><h2>${esc(block.h2)}</h2><div class="steps">${phases}</div></div></section>`;
-    }
-    if (block.type === "pair") {
-      const cards = block.cards.map((card) => `<article class="card"><h3>${esc(card.title)}</h3><p>${esc(card.text)}</p><p><strong>${esc(card.result)}</strong></p></article>`).join("");
-      return `<section class="section"><div class="wrap prose"><h2>${esc(block.h2)}</h2><p>${inline(block.intro, { path: () => "#" })}</p><div class="cards">${cards}</div><p>${inline(block.note, { path: () => "#" })}</p></div></section>`;
-    }
-    if (block.type === "table") {
-      const head = block.headers.map((h) => `<th>${esc(h)}</th>`).join("");
-      const rows = block.rows.map((row) => `<tr>${row.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`).join("");
-      return `<section class="section"><div class="wrap"><h2>${esc(block.h2)}</h2><p>${esc(block.intro)}</p><div class="table-scroll"><table><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div><p>${esc(block.note)}</p></div></section>`;
-    }
-    if (block.type === "list") {
-      return `<section class="section"><div class="wrap prose"><h2>${esc(block.h2)}</h2><p>${esc(block.intro)}</p><ul>${block.items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul></div></section>`;
-    }
-    if (block.type === "levels") {
-      const levels = block.levels.map((level) => `<div class="level"><strong>${esc(level.count)}</strong><div><h3>${esc(level.label)}</h3><p>${esc(level.text)}</p></div></div>`).join("");
-      const timing = block.timing.map((item) => `<li>${inline(item, { path: () => "#" })}</li>`).join("");
-      return `<section class="section"><div class="wrap"><h2>${esc(block.h2)}</h2><div class="levels">${levels}</div><h3>${esc(block.timingTitle)}</h3><ul>${timing}</ul></div></section>`;
-    }
-    if (block.type === "example") {
-      const rows = block.rows.map((row) => `<div class="level"><strong>${esc(row.when)}</strong><p>${esc(row.text)}</p></div>`).join("");
-      return `<section class="section"><div class="wrap"><h2>${esc(block.h2)}</h2><h3>${esc(block.song)}</h3>${rows}<p>${inline(block.result, { path: () => "#" })}</p></div></section>`;
-    }
-    if (block.type === "compare") {
-      const cols = block.columns.map((col) => `<article class="card"><h3>${esc(col.title)}</h3><ul>${col.items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul></article>`).join("");
-      const ranks = block.ranks.map((rank) => `<article class="card"><h3>${esc(rank.label)}</h3><p>${esc(rank.text)}</p></article>`).join("");
-      return `<section class="section"><div class="wrap"><h2>${esc(block.h2)}</h2><div class="cards">${cols}</div><h3>${esc(block.soundTitle)}</h3><p><strong>${esc(block.formulaLabel)}</strong></p><p class="formula">${esc(block.formula)}</p><p>${esc(block.soundDesc)}</p><p>${esc(block.minimum)}</p><div class="rank-grid">${ranks}</div><p>${inline(block.advantage, { path: () => "#" })}</p><p><strong>${inline(block.conclusion, { path: () => "#" })}</strong></p><p><a class="btn" href="${esc(ctx.path("contact"))}">${esc(block.cta)}</a></p></div></section>`;
-    }
-    return "";
-  }).join("\n");
-  const research = page.research;
-  const sources = research.sections.map((section) => {
-    const paras = section.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("");
-    const links = section.links.map((link) => `<li><a href="${esc(link.href)}" rel="noopener noreferrer">${esc(link.label)}</a></li>`).join("");
-    return `<h3>${esc(section.h3)}</h3>${paras}<ul>${links}</ul>`;
+  const blocks = page.blocks || [];
+  const find = (type) => blocks.find((block) => block.type === type);
+  const prose = find("prose");
+  const phases = find("phases");
+  const pair = find("pair");
+  const table = find("table");
+  const list = find("list");
+  const levels = find("levels");
+  const example = find("example");
+  const compare = find("compare");
+  const pool = [
+    ...(levels?.timing || []),
+    ...(phases?.phases || []).flatMap((phase) => phase.items),
+    ...(list?.items || []),
+  ];
+  const used = new Set();
+
+  const intro = prose ? `<section class="section"><div class="wrap"><h2>${esc(prose.h2)}</h2><div class="stack">${cardBox(esc(prose.h2), prose.paragraphs.map((p) => `<p>${inline(p, ctx)}</p>`).join(""))}</div></div></section>` : "";
+
+  const leftoverFeatures = () => (list?.items || []).filter((line) => !used.has(line));
+  const featureBlock = () => {
+    const items = leftoverFeatures();
+    if (!list || !items.length) return "";
+    const intro = cardBox(esc(list.h2), `<p>${esc(list.intro)}</p>`);
+    const cards = items.map((item) => { used.add(item); return cardBox(esc(item), ""); }).join("");
+    return intro + cards;
+  };
+  const thresholdCards = (levels?.levels || []).map((level) => {
+    const extras = pool.filter((line) => !used.has(line) && mentionsCount(textOf(line), level.count));
+    extras.forEach((line) => used.add(line));
+    const body = [`<p>${inline(level.text, ctx)}</p>`, ...extras.map((line) => `<p>${inline(line, ctx)}</p>`)].join("");
+    const card = cardBox(`${esc(level.count)} · ${esc(level.label)}`, body);
+    return String(level.count).startsWith("10.000") ? card + featureBlock() : card;
   }).join("");
-  return `${blocks}
-  <section class="section research">
-    <div class="wrap prose">
-      <p class="kicker">${esc(research.kicker)}</p>
-      <h2>${esc(research.h2)}</h2>
-      <p>${esc(research.note)}</p>
-      ${sources}
-    </div>
-  </section>`;
+  const leftoverTiming = (levels?.timing || []).filter((line) => !used.has(line));
+  const timingLeft = leftoverTiming.length ? cardBox(esc(levels.timingTitle), leftoverTiming.map((line) => `<p>${inline(line, ctx)}</p>`).join("")) : "";
+  const tiktok = levels ? `<section class="section"><div class="wrap"><h2>${esc(levels.h2)}</h2><div class="stack">${thresholdCards}${timingLeft}</div></div></section>` : "";
+
+  const phaseCards = (phases?.phases || []).map((phase, index) => cardBox(`${String(index + 1).padStart(2, "0")} · ${esc(phase.h3)}`, `<ul>${phase.items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`)).join("");
+  const phaseSection = phases ? `<section class="section"><div class="wrap"><h2>${esc(phases.h2)}</h2><div class="cards three">${phaseCards}</div></div></section>` : "";
+
+  const velocityCards = (pair?.cards || []).map((card) => cardBox(esc(card.title), `<p>${esc(card.text)}</p><p><strong>${esc(card.result)}</strong></p>`)).join("");
+  const velocity = pair ? `<section class="section"><div class="wrap"><h2>${esc(pair.h2)}</h2><div class="stack">${cardBox(esc(pair.h2), `<p>${inline(pair.intro, ctx)}</p>`)}</div><div class="cards two">${velocityCards}</div><div class="stack">${cardBox(esc(pair.h2), `<p>${inline(pair.note, ctx)}</p>`)}</div></div></section>` : "";
+
+  const weightCards = (table?.rows || []).map((row) => cardBox(esc(row[0]), `<p>${esc(table.headers[1])}: ${esc(row[1])}</p><p>${esc(table.headers[2])}: ${esc(row[2])}</p>`)).join("");
+  const weights = table ? `<section class="section"><div class="wrap"><h2>${esc(table.h2)}</h2><div class="stack">${cardBox(esc(table.h2), `<p>${esc(table.intro)}</p>`)}</div><div class="cards two">${weightCards}</div><div class="stack">${cardBox(esc(table.h2), `<p>${esc(table.note)}</p>`)}</div></div></section>` : "";
+
+  const instagramSections = (page.research?.sections || []).filter((section) => /instagram|reels|ريلز|إنستغرام|インスタ|인스타/i.test(`${section.h3} ${section.paragraphs.join(" ")}`));
+  const instagram = instagramSections.map((section) => `<section class="section"><div class="wrap"><h2>${esc(section.h3)}</h2><div class="stack">${researchCards(section)}</div></div></section>`).join("");
+
+  const storyCards = (example?.rows || []).map((row) => cardBox(esc(row.when), `<p>${esc(row.text)}</p>`)).join("");
+  const story = example ? `<section class="section"><div class="wrap"><h2>${esc(example.h2)}</h2><div class="stack">${cardBox(esc(example.h2), `<p>${esc(example.song)}</p>`)}${storyCards}${cardBox(esc(example.h2), `<p>${inline(example.result, ctx)}</p>`)}</div></div></section>` : "";
+
+  const compareCards = (compare?.columns || []).map((col) => cardBox(esc(col.title), `<ul>${col.items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`)).join("");
+  const rankCards = (compare?.ranks || []).map((rank) => cardBox(esc(rank.label), `<p>${esc(rank.text)}</p>`)).join("");
+  const compareSection = compare ? `<section class="section"><div class="wrap"><h2>${esc(compare.h2)}</h2><div class="cards two">${compareCards}</div><div class="stack">${cardBox(esc(compare.soundTitle), `<p><strong>${esc(compare.formulaLabel)}</strong></p><p class="formula">${esc(compare.formula)}</p><p>${esc(compare.soundDesc)}</p><p>${esc(compare.minimum)}</p>`)}</div><div class="cards ranks">${rankCards}</div><div class="stack">${cardBox(esc(compare.h2), `<p>${inline(compare.advantage, ctx)}</p><p><strong>${inline(compare.conclusion, ctx)}</strong></p><p><a class="btn" href="${esc(ctx.path("contact"))}">${esc(compare.cta)}</a></p>`)}</div></div></section>` : "";
+
+  const otherResearch = (page.research?.sections || []).filter((section) => !instagramSections.includes(section));
+  const research = page.research ? `<section class="section research"><div class="wrap"><p class="kicker">${esc(page.research.kicker)}</p><h2>${esc(page.research.h2)}</h2><div class="stack">${cardBox(esc(page.research.h2), `<p>${esc(page.research.note)}</p>`)}${otherResearch.map((section) => researchCards(section)).join("")}</div></div></section>` : "";
+
+  return [intro, tiktok, phaseSection, velocity, weights, instagram, story, compareSection, research].join("\n");
 }
 
 export function renderPage(locale, copy, pageId, proofData) {
