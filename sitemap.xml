@@ -1,11 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <sitemap>
-    <loc>https://masspost.store/sitemap-markets.xml</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://masspost.store/sitemap-en.xml</loc>
+    <lastmod>2026-12-07</lastmod>
   </sitemap>
   <sitemap>
-    <loc>https://masspost.store/sitemap-pages.xml</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://masspost.store/sitemap-de.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-es.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-fr.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-pt.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-it.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-tr.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-ar.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-ru.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-pl.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-nl.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-ja.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-ko.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-zh.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-hi.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-id.xml</loc>
+    <lastmod>2026-12-07</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>https://masspost.store/sitemap-legal.xml</loc>
+    <lastmod>2026-12-07</lastmod>
   </sitemap>
 </sitemapindex>

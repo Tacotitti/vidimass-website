@@ -1,0 +1,13 @@
+{
+  "_readme": "The live site hides this block until you set \"show\" to true AND fill at least one complete item. Do not add a client, quote, logo or number you cannot document. Clients need a name. Quotes need quote and name. Metrics need value and label. logo is optional and ignored until you also place an image file you own the rights to; the current template prints the name, not a logo image.",
+  "show": false,
+  "clients": [
+    { "name": "", "url": "" }
+  ],
+  "quotes": [
+    { "quote": "", "name": "", "role": "" }
+  ],
+  "metrics": [
+    { "value": "", "label": "" }
+  ]
+}
