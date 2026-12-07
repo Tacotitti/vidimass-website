@@ -595,7 +595,7 @@ ${jsonLd(locale, copy, pageId, page)}
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261207c">
 </head>
 <body>
 <a class="skip" href="#main">${esc(copy.ui.skip)}</a>
@@ -636,7 +636,7 @@ export function renderLegal(localeShell, copy, { path, title, description, htmlL
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}/logo.png">
 <link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261207c">
 </head>
 <body>
 <a class="skip" href="#main">${esc(copy.ui.skip)}</a>
@@ -665,7 +665,7 @@ export function renderNotFound(copy) {
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Page not found | MediaMass</title>
 <meta name="robots" content="noindex, follow">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=20261207c">
 <link rel="icon" href="/favicon.ico">
 </head>
 <body>
