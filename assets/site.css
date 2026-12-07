@@ -38,9 +38,19 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; max-width: 100%; }
+html {
+  scroll-behavior: smooth;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+}
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
@@ -48,10 +58,18 @@ body {
   line-height: 1.6;
   text-rendering: optimizeLegibility;
   overflow-wrap: anywhere;
-  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
 }
-img, svg, video { max-width: 100%; height: auto; }
-main, .wrap, .header-inner, .card, .step, .band, .inquiry, .site-footer { min-width: 0; max-width: 100%; }
+img, svg, video, iframe, table, pre, canvas { max-width: 100%; height: auto; }
+main, .wrap, .header-inner, .site-header, .card, .step, .band, .inquiry, .site-footer, .mobile-bar, .nav {
+  min-width: 0;
+  max-width: 100%;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+}
 h1, h2, h3, p, li, a, summary, label, .note, .lead, .amt { overflow-wrap: anywhere; }
 a { color: var(--teal); text-underline-offset: 0.18em; }
 a:hover { color: var(--ink); }
@@ -60,17 +78,18 @@ a:hover { color: var(--ink); }
   outline-offset: 3px;
 }
 .skip {
-  position: absolute;
-  inset-inline-start: 8px;
-  top: -40px;
+  position: fixed;
+  left: 8px;
+  top: 8px;
   max-width: calc(100% - 16px);
   overflow: hidden;
   background: var(--ink);
   color: white;
   padding: 8px 12px;
-  z-index: 20;
+  z-index: 30;
+  transform: translateY(-150%);
 }
-.skip:focus { top: 12px; }
+.skip:focus { transform: none; }
 
 .wrap { width: min(var(--max), calc(100% - 32px)); margin-inline: auto; }
 .wrap-narrow { width: min(760px, calc(100% - 32px)); margin-inline: auto; }
@@ -102,17 +121,23 @@ a:hover { color: var(--ink); }
   font-size: 1.05rem;
 }
 .brand img { width: 32px; height: 32px; border-radius: 8px; }
-.nav-toggle {
+.nav-toggle,
+.hp,
+.hp input {
   position: absolute;
-  width: 1px;
-  height: 1px;
+  width: 1px !important;
+  height: 1px !important;
+  min-width: 0 !important;
+  max-width: 1px !important;
   margin: 0;
   padding: 0;
+  border: 0;
   opacity: 0;
   pointer-events: none;
-  inset-inline-start: 0;
-  top: 0;
   overflow: hidden;
+  clip-path: inset(50%);
+  left: 0;
+  top: 0;
 }
 .burger {
   display: none;
@@ -165,7 +190,8 @@ a:hover { color: var(--ink); }
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 16px;
-  min-width: 260px;
+  min-width: min(220px, 100%);
+  max-width: 100%;
   padding: 8px;
   box-shadow: 0 16px 40px rgba(22, 24, 29, 0.08);
 }
@@ -401,19 +427,7 @@ input, select, textarea {
   width: 100%;
 }
 textarea { min-height: 110px; resize: vertical; }
-.hp {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-  inset-inline-start: 0;
-  top: 0;
-}
+details:not([open]) > .menu { display: none; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .side-links { display: grid; gap: 10px; margin-top: 14px; }
 .side-links a {
@@ -472,9 +486,10 @@ textarea { min-height: 110px; resize: vertical; }
 .mobile-bar {
   display: none;
   position: fixed;
-  inset-inline: 0;
+  left: 0;
+  right: 0;
   bottom: 0;
-  width: 100%;
+  width: auto;
   max-width: 100%;
   box-sizing: border-box;
   padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
@@ -491,18 +506,29 @@ textarea { min-height: 110px; resize: vertical; }
   .burger { display: flex; }
   .nav {
     display: none;
-    position: absolute;
-    inset-inline: 0;
+    visibility: hidden;
+    position: fixed;
+    left: 0;
+    right: 0;
     top: 72px;
+    bottom: 0;
+    width: auto;
+    max-width: 100%;
+    margin: 0;
     background: var(--paper);
     border-bottom: 1px solid var(--line);
     flex-direction: column;
     align-items: stretch;
     padding: 8px 16px 16px;
-    max-height: calc(100vh - 72px);
     overflow: auto;
+    transform: translateX(100%);
+    overscroll-behavior-x: none;
   }
-  .nav-toggle:checked ~ .nav { display: flex; }
+  .nav-toggle:checked ~ .nav {
+    display: flex;
+    visibility: visible;
+    transform: none;
+  }
   .nav details { width: 100%; }
   .menu, .lang-menu {
     position: static;

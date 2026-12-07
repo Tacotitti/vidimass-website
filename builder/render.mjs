@@ -571,7 +571,7 @@ export function renderPage(locale, copy, pageId, proofData) {
 <html lang="${esc(locale.htmlLang)}" dir="${locale.dir}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
 <meta name="robots" content="${robots}">
@@ -625,7 +625,7 @@ export function renderLegal(localeShell, copy, { path, title, description, htmlL
 <html lang="${htmlLang}" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
@@ -662,7 +662,7 @@ export function renderNotFound(copy) {
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Page not found | MediaMass</title>
 <meta name="robots" content="noindex, follow">
 <link rel="stylesheet" href="/assets/site.css">
@@ -686,6 +686,7 @@ export function renderRootRedirect() {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>MediaMass</title>
 <link rel="canonical" href="${SITE}/en/">
 <meta http-equiv="refresh" content="0;url=/en/">
