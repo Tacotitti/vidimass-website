@@ -1,3 +1,6 @@
+# Static redirects do not look at ?lang=. functions/_middleware.js
+# owns ?lang= on the legacy paths below and on localized URLs.
+# These rules stay for requests with no lang parameter.
 / /en/ 301
 /index.html /en/ 301
 /home /en/ 301
